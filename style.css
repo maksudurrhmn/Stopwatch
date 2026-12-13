@@ -1,0 +1,157 @@
+/* ==============================
+   Global Styles
+============================== */
+
+:root {
+  --bg-color: #252525;
+  --display-bg: #111111;
+  --text-color: #ffffff;
+  --start-color: #16a34a;
+  --stop-color: #dc2626;
+  --reset-color: #2563eb;
+  --disabled-color: #555555;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==============================
+   Stopwatch Container
+============================== */
+
+.stopwatch-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+.title {
+  font-size: clamp(26px, 5vw, 36px);
+  text-align: center;
+}
+
+/* ==============================
+   Timer Display
+============================== */
+
+.stopwatch {
+  max-width: 100%;
+  background-color: var(--display-bg);
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.timer-display {
+  font-size: clamp(25px, 7vw, 55px);
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 2px;
+}
+
+/* ==============================
+   Buttons
+============================== */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  min-width: 100px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.start-btn {
+  background-color: var(--start-color);
+}
+
+.stop-btn {
+  background-color: var(--stop-color);
+}
+
+.reset-btn {
+  background-color: var(--reset-color);
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  background-color: var(--disabled-color);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--text-color);
+  outline-offset: 4px;
+}
+
+/* ==============================
+   Responsive Design
+============================== */
+
+@media (max-width: 480px) {
+  .stopwatch {
+    padding: 20px 15px;
+  }
+
+  .timer-display {
+    letter-spacing: 1px;
+  }
+
+  .buttons {
+    gap: 10px;
+  }
+
+  .btn {
+    min-width: 85px;
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple and responsive stopwatch with start, stop, and reset functionality."
+    />
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="stopwatch-container">
+      <h1 class="title">Stopwatch</h1>
+
+      <section class="stopwatch" aria-label="Stopwatch">
+        <div class="timer-display" id="timer-display" role="timer" aria-label="Elapsed time">
+          00 : 00 : 00 : 00
+        </div>
+      </section>
+
+      <div class="buttons">
+        <button id="startBtn" class="btn start-btn" type="button">Start</button>
+
+        <button id="stopBtn" class="btn stop-btn" type="button" disabled>Stop</button>
+
+        <button id="resetBtn" class="btn reset-btn" type="button">Reset</button>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
